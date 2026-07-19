@@ -301,6 +301,7 @@ function AddProductModal({
   const [sellingPrice, setSellingPrice] = useState(0);
   const [stock, setStock] = useState(1);
   const [saving, setSaving] = useState(false);
+  const [side, setSide] = useState('left');
 
   const reset = () => {
     setBrand(CAR_BRANDS[0]);
@@ -326,6 +327,7 @@ function AddProductModal({
       warehouse_price: warehousePrice,
       selling_price: sellingPrice,
       stock_quantity: stock,
+      side: side,
     });
     setSaving(false);
     if (error) return;
