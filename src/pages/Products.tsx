@@ -349,13 +349,43 @@ function AddProductModal({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="label-text">Car Brand</label>
-            <select value={brand} onChange={(e) => setBrand(e.target.value)} className="input-field">
-              {CAR_BRANDS.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+  <label className="label-text">Car Brand</label>
+
+  <input
+    type="text"
+    value={brandSearch || brand}
+    onChange={(e) => {
+      setBrandSearch(e.target.value);
+      setShowBrandDropdown(true);
+    }}
+    onFocus={() => setShowBrandDropdown(true)}
+    className="input-field"
+    placeholder="Search brand..."
+  />
+
+  {showBrandDropdown && (
+    <div className="absolute z-10 w-full bg-white dark:bg-neutral-900 border rounded-xl mt-1 max-h-40 overflow-y-auto shadow-lg">
+      {CAR_BRANDS
+        .filter((b) =>
+          b.toLowerCase().includes((brandSearch || "").toLowerCase())
+        )
+        .map((b) => (
+          <div
+            key={b}
+            onClick={() => {
+              setBrand(b);
+              setBrandSearch(b);
+              setShowBrandDropdown(false);
+            }}
+            className="p-2 cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          >
+            {b}
+          </div>
+        ))}
+    </div>
+  )}
+</div>
           </div>
           <div>
             <label className="label-text">Model</label>
