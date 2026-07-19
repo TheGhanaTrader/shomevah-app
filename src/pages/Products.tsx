@@ -325,7 +325,7 @@ function AddProductModal({
       image_url: finalImage,
       warehouse_price: warehousePrice,
       selling_price: sellingPrice,
-      stock,
+      stock_quantity: stock,
     });
     setSaving(false);
     if (error) return;
