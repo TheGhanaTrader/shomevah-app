@@ -304,6 +304,9 @@ function AddProductModal({
   const [stock, setStock] = useState(1);
   const [saving, setSaving] = useState(false);
   const [side, setSide] = useState('left');
+  const [brandSearch, setBrandSearch] = useState('');
+  const [showBrandDropdown, setShowBrandDropdown] = useState(false);
+  const [imageFile, setImageFile] = useState<File | null>(null);
 
   const reset = () => {
     setBrand(CAR_BRANDS[0]);
