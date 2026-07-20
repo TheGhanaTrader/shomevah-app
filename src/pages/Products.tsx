@@ -359,22 +359,7 @@ function AddProductModal({
   className="input-field"
   placeholder="Type brand..."
 />
-
-  {showBrandDropdown && (
-    <div className="absolute z-10 w-full bg-white dark:bg-neutral-900 border rounded-xl mt-1 max-h-40 overflow-y-auto shadow-lg">
-      {CAR_BRANDS
-        .filter((b) =>
-          b.toLowerCase().includes((brandSearch || "").toLowerCase())
-        )
-        .map((b) => (
-          <div
-            key={b}
-            onClick={() => {
-              setBrand(b);
-              setBrandSearch(b);
-              setShowBrandDropdown(false);
-            }}
-            className="p-2 cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="p-2 cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800"
           >
             {b}
           </div>
