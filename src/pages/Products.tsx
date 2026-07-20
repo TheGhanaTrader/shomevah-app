@@ -353,16 +353,12 @@ function AddProductModal({
   <label className="label-text">Car Brand</label>
 
   <input
-    type="text"
-    value={brandSearch}
-    onChange={(e) => {
-      setBrandSearch(e.target.value);
-      setShowBrandDropdown(true);
-    }}
-    onFocus={() => setShowBrandDropdown(true)}
-    className="input-field"
-    placeholder="Search brand..."
-  />
+  type="text"
+  value={brandSearch}
+  onChange={(e) => setBrandSearch(e.target.value)}
+  className="input-field"
+  placeholder="Type brand..."
+/>
 
   {showBrandDropdown && (
     <div className="absolute z-10 w-full bg-white dark:bg-neutral-900 border rounded-xl mt-1 max-h-40 overflow-y-auto shadow-lg">
