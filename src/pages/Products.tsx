@@ -355,9 +355,13 @@ function AddProductModal({
   <input
   type="text"
   value={brandSearch}
-  onChange={(e) => setBrandSearch(e.target.value)}
+  onChange={(e) => {
+    setBrandSearch(e.target.value);
+    setShowBrandDropdown(true);
+  }}
+  onFocus={() => setShowBrandDropdown(true)}
   className="input-field"
-  placeholder="Type brand..."
+  placeholder="Search brand..."
 />
               className="p-2 cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800"
           >
