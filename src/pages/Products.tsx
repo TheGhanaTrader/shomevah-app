@@ -354,7 +354,7 @@ function AddProductModal({
 
   <input
     type="text"
-    value={brandSearch || brand}
+    value={brandSearch}
     onChange={(e) => {
       setBrandSearch(e.target.value);
       setShowBrandDropdown(true);
